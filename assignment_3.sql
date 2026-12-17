@@ -1,5 +1,5 @@
 use [Northwind]
-
+--task 1.1--
 SELECT
     c.CustomerID,
     c.CompanyName
@@ -8,18 +8,21 @@ LEFT JOIN Orders AS o
     ON c.CustomerID = o.CustomerID
 WHERE o.OrderID IS NULL;
 	--------------------------------------------------------------
+--1.2--
 SELECT City AS CityList
 FROM Customers
 UNION
 SELECT City
 FROM Employees;
 --------------------------------------------------------------------
+--1.3--
 select e.firstname + ' ' + e.lastname as employeename,
     m.firstname + '  ' + m.lastname as managername
     from employees as e
     left join Employees as m
 on e.reportsto=m.employeeid;
 ---------------------------------------------------------------------
+--2.1--
 SELECT
     ProductID,
     ProductName,
@@ -27,6 +30,7 @@ SELECT
 FROM Products
 WHERE UnitPrice > (SELECT AVG(UnitPrice) FROM Products);
 -------------------------------------------------------------------------
+--2.2--
 SELECT
     c.CustomerID,
     c.CompanyName,
@@ -37,6 +41,7 @@ SELECT
     ) AS LatestOrderDate
 FROM Customers AS c;
 ---------------------------------------------------------------------------
+--3.1--
 WITH CategoryAverages AS
 (
     SELECT
@@ -56,6 +61,7 @@ INNER JOIN CategoryAverages AS ca
 INNER JOIN Categories AS cat
     ON p.CategoryID = cat.CategoryID;
 ---------------------------------------------------------------------------------
+--3.2--
 WITH CategoryAverages AS
 (
     SELECT
